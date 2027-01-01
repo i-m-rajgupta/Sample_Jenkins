@@ -1,0 +1,31 @@
+---
+- name: Deploy HTML website
+  hosts: servers
+  become: true
+
+  vars:
+    document_root: /var/www/devops
+
+  tasks:
+
+    - name: Create website directory
+      ansible.builtin.file:
+        path: "{{ document_root }}"
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: '0755'
+
+    - name: Copy updated HTML
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/index.html"
+        dest: "{{ document_root }}/index.html"
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Ensure Apache is running
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
