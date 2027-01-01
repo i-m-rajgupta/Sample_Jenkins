@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenkins + Ansible | DevOps Deployment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263248;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .status {
+            color: #4ade80;
+            background: #123526;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .hero {
+            padding: 85px 8%;
+            text-align: center;
+            background: radial-gradient(circle at top, #19365c, #0b1120 65%);
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 700px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 28px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #151f32;
+            padding: 25px;
+            border: 1px solid #27364d;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .pipeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .step {
+            background: #172b45;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #2563eb;
+            min-width: 145px;
+            text-align: center;
+        }
+
+        .arrow {
+            color: #38bdf8;
+            font-size: 25px;
+        }
+
+        .terminal {
+            background: #050a12;
+            border: 1px solid #263248;
+            border-radius: 12px;
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        .terminal p {
+            color: #4ade80;
+            font-family: monospace;
+            margin: 7px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #263248;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚙ DevOps Automation</div>
+    <div class="status">● Automation Ready</div>
+</header>
+
+<section class="hero">
+    <h1>Automate Your <span>Server Deployment</span></h1>
+    <p>
+        A CI/CD automation project using Jenkins and Ansible
+        to build, deploy, and update applications on remote Linux servers.
+    </p>
+    <a href="#architecture" class="btn">Explore Architecture →</a>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Technology Stack</h2>
+    <p class="subtitle">Tools used in this DevOps automation project.</p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🔵</div>
+            <h3>Jenkins</h3>
+            <p>Automates deployment pipelines and executes Ansible playbooks.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🟠</div>
+            <h3>Ansible</h3>
+            <p>Manages remote servers and automates application deployment.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐧</div>
+            <h3>Linux Server</h3>
+            <p>Hosts the application and receives automated updates.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔐</div>
+            <h3>SSH</h3>
+            <p>Provides secure communication between Jenkins and remote servers.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="architecture">
+    <h2 class="section-title">Deployment Architecture</h2>
+    <p class="subtitle">How the automated deployment process works.</p>
+
+    <div class="pipeline">
+        <div class="step">📦<br>Git Repository</div>
+        <div class="arrow">→</div>
+        <div class="step">🔵<br>Jenkins</div>
+        <div class="arrow">→</div>
+        <div class="step">🟠<br>Ansible</div>
+        <div class="arrow">→</div>
+        <div class="step">🐧<br>Remote Server</div>
+        <div class="arrow">→</div>
+        <div class="step">🚀<br>Updated App</div>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Deployment Execution</h2>
+    <p class="subtitle">Example Jenkins pipeline output.</p>
+
+    <div class="terminal">
+        <p>$ Jenkins Pipeline Started...</p>
+        <p>✓ Source code checkout completed</p>
+        <p>✓ SSH connectivity verified</p>
+        <p>✓ Ansible playbook executed</p>
+        <p>✓ Remote application updated</p>
+        <p>✓ Deployment completed successfully!</p>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Project Benefits</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>⚡ Faster Deployment</h3>
+            <p>Reduce manual deployment effort.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔁 Repeatable Updates</h3>
+            <p>Deploy consistently across remote servers.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔒 Secure Access</h3>
+            <p>Use SSH keys and Jenkins credentials.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Jenkins + Ansible Remote Deployment Automation</p>
+    <p>Built for DevOps Learning & Practice | 2027</p>
+</footer>
+
+</body>
+</html>
